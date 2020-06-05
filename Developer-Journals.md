@@ -34,7 +34,7 @@ Turns out calling the print function 50 000 times has its penalties in performan
 
 ### What's next? 
 
-"So what can we looking forward to next?" I hear nobody say because nobody is ever gonna read this. I'll answer anyway for the sake of my sanity.
+"So what can we look forward to next?" I hear nobody say because nobody is ever gonna read this. I'll answer anyway for the sake of my sanity.
 1. A full version 1.0 release in python.
 
 Before I move everything to a different programming language, I want to try and optimise the program on python. See how far I can push it. I can then have a point of comparison with python for everything else I come up with afterwards. 
