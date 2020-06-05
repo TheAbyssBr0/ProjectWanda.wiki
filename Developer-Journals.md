@@ -30,7 +30,7 @@ Time required for input and processing: 0.0013942718505859375s
 Time required for main processing: 0.01159214973449707s
 Time required for output: 1.6240501403808594s
 ```
-Turns out calling the print function 50 000 times has its penalties in performance, with more than 99% of the runtime being used for the output alone.
+Turns out calling the print function 50 000 times has its penalties in performance, with more than 99% of the runtime being used for the output alone. This is what I will focus on improving first as it will benefit the run time the most.
 
 ### What's next? 
 
