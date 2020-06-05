@@ -42,3 +42,23 @@ Before I move everything to a different programming language, I want to try and 
 2. A full version 2.0 release in C.
 
 Frankly, I could use a lot more practice in C. That is the only real reason. The ironic part is, if I was getting paid I wouldn't get to this point.
+
+# Update: 5th June
+I don't mention the year because I expected to be done with this project in the span of the year
+
+## Bitmask vs vector of target words. Is bitmask the answer I was hoping for?
+Turns out it isn't. A vector of targets would only use the same amount of memory as a bitmask if there is at least 1 target word every 32 characters. That is quite dense. Ignoring memory limitations, The vector is also better for runtime of the output portion of the whole program and as the printing as of now takes more than 99% of the entire runtime, I should focus on providing improvements to it.  
+
+### So how is the performance better, exactly?
+The vector can determine the amount of the string that would need to be printed before highlighting in constant time. A bitmask would have to have a linear search.
+
+### And how are you getting both position and length of a target word in a 4 byte int?
+The right-most 3 bytes will be used for position and the last byte on the left will be used to store the length of the word.
+
+### Interesting side-effects?
+Nope. Quite boring. The program will only be able to process over 16 million character-long inputs with targets that are no greater than 255 characters long each. While not incredibly huge numbers, they are sufficient.
+### Just use struts you fool!
+No :disappointed:  
+Make me :angry:  
+  
+Bad joke aside, a 3-byte position seems to be the perfect sweet-spot where it isn't too short (like a short, which true to it's name would be too short). I don't want to go through the trouble of implementing completely new 3 byte data storage that might not even work completely well with the extra byte that remembers the length. As of now, I believe the best way to do this is to have them together within one 4-byte integer.
