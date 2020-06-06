@@ -9,7 +9,7 @@ A consistent bench-marking scheme is to be developed. I am considering a real sc
 ## Possible avenues of improvement 
 * For input processing the targets can be put into a forest data-structure with close to constant-time random access. 
 * For finding locations of interest the words can be iterated through linearly, comparing each word with targets stored in the forest. If the word does not produce a match midway through it can be skipped.
-* For storing the locations of interest, a bit-mask of length number-of-characters can be used instead of storing all the indexes as integers in a vector.
+* For storing the locations of interest, an array of boolean of length number-of-characters can be used instead of storing all the indexes as integers in a vector.
 * For output processing, instead of printing out one character at a time, it could print out contiguous non-highlighted parts at a time.
 
 ## Benchmark
@@ -46,11 +46,11 @@ Frankly, I could use a lot more practice in C. That is the only real reason. The
 # Update: 5th June
 I don't mention the year because I expected to be done with this project in the span of the year
 
-## Bitmask vs vector of target words. Is bitmask the answer I was hoping for?
-Turns out it isn't. A vector of targets would only use the same amount of memory as a bitmask if there is at least 1 target word every 32 characters. That is quite dense. Ignoring memory limitations, The vector is also better for runtime of the output portion of the whole program and as the printing as of now takes more than 99% of the entire runtime, I should focus on providing improvements to it.  
+## Boolean array vs vector of target words. Is the boolean array the answer I was hoping for?
+Turns out it isn't. A vector of targets would only use the same amount of memory as an array of boolean if there is at least 1 target word every 32 characters. That is quite dense. Ignoring memory limitations, The vector is also better for runtime of the output portion of the whole program and as the printing as of now takes more than 99% of the entire runtime, I should focus on providing improvements to it.  
 
 ### So how is the performance better, exactly?
-The vector can determine the amount of the string that would need to be printed before highlighting in constant time. A bitmask would have to have a linear search.
+The vector can determine the amount of the string that would need to be printed before highlighting in constant time. A boolean array would have to have a linear search.
 
 ### And how are you getting both position and length of a target word in a 4 byte int?
 The right-most 3 bytes will be used for position and the last byte on the left will be used to store the length of the word.
