@@ -46,7 +46,15 @@ Time required for input and processing: 6.47450005999417e-05s
 Time required for main processing: 0.011913837000065541s
 Time required for output: 0.005385100000239618s
 ```
-About 2x as fast as v0.5! Even with the disadvantage in Big-O!
+About 2x as fast as v0.5! Even with the disadvantage in Big-O! 
 
-# What's next? (I hear nobody ask)
-I am going to port over v0.5 to C++ and implement some kind of parallel computing. Hopefully this will be the fastest implementation! I will feel very foolish if it isn't.
+## HOW?! WHAT'S GOING ON HERE?!
+Anyone else see the huge difference in printing time?  
+Turns out the frankenstein build/prototype build was not having as great luck at finding highlighted words as app.py!
+```
+Targets found by app.py: 9675
+Targets found by main.py and frankenstein.py: 658
+``` 
+No wonder it's faster! Well I guess I sure showed whoever wrote main.py (who happens to be the same individual as myself).  
+  
+Well, you know what the say! No point in being faster if you're not correct.
