@@ -36,7 +36,7 @@ Time required for output: 0.024061201000222354s
 
 # Thoughts on the results of v0.5 benchmarks
 
-I am not going to lie even though the prototype was insanely inefficient, I was quite happy when I saw greater than 30x performance uplift of v0.5. This was until I noticed that phase 2 was taking almost twice as long to complete. My theory is that a lot of the logic in v0.5 is handled by the python script whereas for the prototype it was handled by python's built-in functions which are implemented in C.
+I am not going to lie even though the prototype was insanely inefficient, I was quite happy when I saw greater than 30x performance uplift of v0.5. This was until I noticed that phase 2 was taking almost twice as long to complete. My theory is that a lot of the logic in v0.5 is handled by the python script whereas for the prototype it was handled by python's built-in functions which are implemented in C. (I discovered the real reason for the performance deficit a few lines down the way.)
 
 # Frankensteining the prototype and v0.5
 
