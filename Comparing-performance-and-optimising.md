@@ -57,4 +57,4 @@ Targets found by main.py and frankenstein.py: 658
 ``` 
 No wonder it's faster! Well I guess I sure showed whoever wrote main.py (who happens to be the same individual as myself).  
   
-Well, you know what the say! No point in being faster if you're not correct.
+Well, you know what they say! No point in being faster if you're not correct.
